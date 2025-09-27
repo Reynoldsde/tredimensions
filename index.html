@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tre Dimensions - A New Dimension in Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #F4F1EC;
+            --bg-secondary: #FFFFFF;
+            --text-dark: #222222;
+            --text-light: #6b7280;
+            --accent: #B08D57;
+            --accent-light: #c7ab83;
+        }
+
+        @keyframes grain { 0%, 100% { transform:translate(0, 0) } 10% { transform:translate(-5%, -10%) } 20% { transform:translate(-15%, 5%) } 30% { transform:translate(7%, -25%) } 40% { transform:translate(-5%, 25%) } 50% { transform:translate(-15%, 10%) } 60% { transform:translate(15%, 0%) } 70% { transform:translate(0%, 15%) } 80% { transform:translate(3%, 35%) } 90% { transform:translate(-10%, 10%) } }
+
+        body::before {
+            content: ""; position: fixed; top: -100vh; left: -100vw;
+            width: 300vw; height: 300vh;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03; z-index: -1; animation: grain 8s steps(10) infinite;
+        }
+
+        body {
+            background-color: var(--bg-primary); color: var(--text-dark);
+            font-family: 'Lora', serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Montserrat', sans-serif; }
+        .accent-color { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .button-gradient { background-image: linear-gradient(to right, var(--accent), var(--accent-light)); }
+        
+        #hero-canvas { position: fixed; top: 0; left: 0; outline: none; z-index: 0; background-color: #0a0a0a; transition: opacity 1.5s ease-out; }
+        
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #111111; z-index: 1000; display: flex;
+            align-items: center; justify-content: center; transition: opacity 1.5s ease-in-out;
+        }
+        #loader-content { position: relative; z-index: 1; text-align: center; color: white; }
+
+        .gallery-item-wrapper { transition: opacity 0.5s, transform 0.5s; }
+        #home h1, #home p { text-shadow: 0 2px 25px rgba(0,0,0,0.8); }
+
+        .service-canvas, #location-canvas {
+            width: 100%; height: 200px; cursor: grab;
+            background: linear-gradient(145deg, #e6e3de, #ffffff);
+            border-radius: 0.5rem;
+        }
+        #location-canvas { height: 400px; }
+        .service-canvas:active, #location-canvas:active { cursor: grabbing; }
+
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        
+        #signature path { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+        .reveal.is-visible #signature path { animation: drawSignature 2s ease-in-out forwards; }
+        @keyframes drawSignature { to { stroke-dashoffset: 0; } }
+
+        /* WhatsApp FAB */
+        #whatsapp-fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2.5s infinite;
+            background-color: #25D366; /* Official WhatsApp Green */
+        }
+        #whatsapp-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div id="preloader"><div id="loader-content"><p class="font-heading tracking-widest animate-pulse">Constructing Dimensions</p></div></div>
+
+    <canvas id="hero-canvas"></canvas>
+
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center"><a href="#" class="flex items-center space-x-3"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="stroke-current"><path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 7L12 12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 22V12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 7L12 12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 4.5L7 9.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="font-heading text-2xl font-bold tracking-wider">Tre Dimensions</span></a><nav class="hidden md:flex space-x-8 font-heading text-sm tracking-widest uppercase"><a href="#services" class="hover:text-[#B08D57] transition-colors">Services</a><a href="#gallery" class="hover:text-[#B08D57] transition-colors">Gallery</a><a href="#philosophy" class="hover:text-[#B08D57] transition-colors">Philosophy</a><a href="#contact" class="hover:text-[#B08D57] transition-colors">Contact</a></nav><button id="mobile-menu-button" class="md:hidden focus:outline-none text-white md:text-inherit"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg></button></div><div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-sm"><a href="#services" class="block py-2 px-4 text-sm font-heading tracking-widest uppercase">Services</a><a href="#gallery" class="block py-2 px-4 text-sm font-heading tracking-widest uppercase">Gallery</a><a href="#philosophy" class="block py-2 px-4 text-sm font-heading tracking-widest uppercase">Philosophy</a><a href="#contact" class="block py-2 px-4 text-sm font-heading tracking-widest uppercase">Contact</a></div>
+    </header>
+
+    <section id="home" class="h-screen flex flex-col justify-center items-center text-center relative text-white">
+        <div class="relative z-10 pointer-events-none w-full px-6 opacity-0" id="hero-text">
+            <h1 class="font-heading text-4xl md:text-6xl font-light tracking-widest uppercase">The Genesis of Design</h1>
+            <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto">From a formless idea to a tangible vision. Witness the art of creation.</p>
+        </div>
+        <div class="absolute bottom-10 z-20 pointer-events-auto opacity-0" id="scroll-discover">
+            <a href="#content-start" class="font-heading tracking-widest text-sm uppercase transition-all duration-300">Discover Our Process ↓</a>
+        </div>
+    </section>
+
+    <main id="content-start" class="relative bg-bg-primary z-10">
+        <section id="services" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center"><h2 class="font-heading text-4xl md:text-5xl font-light reveal">Our Expertise</h2><p class="max-w-3xl mx-auto mt-6 text-lg text-text-light reveal">We translate visions into tangible realities. Our services are tailored to create spaces that are both iconic and deeply personal, from private residences to bespoke commercial environments.</p></div><div class="container mx-auto px-6 mt-20 grid md:grid-cols-3 gap-12 text-center"><div class="reveal"><canvas class="service-canvas" data-type="residential"></canvas><h3 class="font-heading text-2xl mt-6">Residential Design</h3><p class="mt-2 text-text-light">Crafting sanctuaries that reflect you.</p></div><div class="reveal" style="transition-delay: 0.2s;"><canvas class="service-canvas" data-type="commercial"></canvas><h3 class="font-heading text-2xl mt-6">Commercial Spaces</h3><p class="mt-2 text-text-light">Building brand identities through space.</p></div><div class="reveal" style="transition-delay: 0.4s;"><canvas class="service-canvas" data-type="bespoke"></canvas><h3 class="font-heading text-2xl mt-6">Bespoke Furniture</h3><p class="mt-2 text-text-light">The final, perfect detail.</p></div></div>
+        </section>
+        <section id="gallery" class="py-20 md:py-32 bg-bg-secondary">
+             <div class="container mx-auto px-6"><h2 class="font-heading text-4xl md:text-5xl font-light text-center reveal">An Exhibition of Spaces</h2><div class="flex justify-center space-x-4 md:space-x-8 mt-8 mb-12 font-heading tracking-widest uppercase text-sm reveal"><button class="filter-btn active transition-colors" data-filter="all">All</button><button class="filter-btn transition-colors" data-filter="residential">Residential</button><button class="filter-btn transition-colors" data-filter="commercial">Commercial</button><button class="filter-btn transition-colors" data-filter="bespoke">Bespoke</button></div><div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal"><div class="gallery-item-wrapper" data-category="residential"><div class="gallery-item" data-title="Modern Kitchen" data-desc="A sleek, minimalist kitchen design focusing on natural light and raw materials."><div class="gallery-item-inner rounded-lg overflow-hidden cursor-pointer"><img src="https://images.pexels.com/photos/6588937/pexels-photo-6588937.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Project 1" class="w-full h-full object-cover"></div></div></div><div class="gallery-item-wrapper md:col-span-2" data-category="commercial"><div class="gallery-item" data-title="Corporate Lobby" data-desc="An inspiring and professional lobby designed to make a powerful first impression."><div class="gallery-item-inner rounded-lg overflow-hidden cursor-pointer"><img src="https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Project 2" class="w-full h-full object-cover"></div></div></div><div class="gallery-item-wrapper md:col-span-2" data-category="residential"><div class="gallery-item" data-title="Serene Living Room" data-desc="Comfort meets elegance in this open-plan living space designed for relaxation."><div class="gallery-item-inner rounded-lg overflow-hidden cursor-pointer"><img src="https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Project 3" class="w-full h-full object-cover"></div></div></div><div class="gallery-item-wrapper" data-category="bespoke"><div class="gallery-item" data-title="Bespoke Bookshelf" data-desc="A custom-designed bookshelf that serves as both storage and a work of art."><div class="gallery-item-inner rounded-lg overflow-hidden cursor-pointer"><img src="https://images.pexels.com/photos/7005293/pexels-photo-7005293.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Project 4" class="w-full h-full object-cover"></div></div></div></div></div>
+        </section>
+        <section id="philosophy" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center"><h2 class="font-heading text-4xl md:text-5xl font-light reveal">More Than Walls, We Build Worlds.</h2><p class="max-w-3xl mx-auto mt-6 text-lg text-text-light reveal">Our design is a narrative, a conversation between the people who inhabit a space and the space itself. We build on three fundamental dimensions to create environments that are not only beautiful but deeply personal and resonant.</p></div><div class="container mx-auto px-6 mt-20 grid md:grid-cols-3 gap-12 text-center"><div class="reveal"><div class="h-64 bg-gray-200 rounded-lg overflow-hidden shadow-lg"><img src="https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="People enjoying a well-designed living space" class="w-full h-full object-cover"></div><h3 class="font-heading text-2xl mt-6">I. Life</h3><p class="mt-2 text-text-light">The Human Element. We begin with you—your habits, passions, and aspirations.</p></div><div class="reveal" style="transition-delay: 0.2s;"><div class="h-64 bg-gray-200 rounded-lg overflow-hidden shadow-lg"><img src="https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="A modern interior focusing on lines, light, and space" class="w-full h-full object-cover"></div><h3 class="font-heading text-2xl mt-6">II. Space</h3><p class="mt-2 text-text-light">The Physical Realm. We sculpt with light, texture, and form to create harmonious flow.</p></div><div class="reveal" style="transition-delay: 0.4s;"><div class="h-64 bg-gray-200 rounded-lg overflow-hidden shadow-lg"><img src="https://images.pexels.com/photos/6782476/pexels-photo-6782476.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="A curated shelf with personal items telling a story" class="w-full h-full object-cover"></div><h3 class="font-heading text-2xl mt-6">III. Story</h3><p class="mt-2 text-text-light">The Narrative Core. Your space should reflect your journey. We weave in bespoke elements to tell your story.</p></div></div>
+        </section>
+        <section id="founders" class="py-20 md:py-32 bg-bg-secondary">
+            <div class="container mx-auto px-6"><h2 class="font-heading text-4xl md:text-5xl font-light text-center reveal">Meet the Visionary</h2><div class="max-w-4xl mx-auto mt-16 grid md:grid-cols-2 gap-12 items-center"><div class="founder-card reveal"><div class="founder-image rounded-lg overflow-hidden shadow-xl"><img src="https://media-ams4-1.cdn.whatsapp.net/v/t61.24694-24/473394628_629561626158180_1364016303199495261_n.jpg?ccb=11-4&oh=01_Q5Aa2gGjFZZcBRGjKP-wgr_MclAGpIONym957F7ogpWJFjaMkw&oe=68E43F62&_nc_sid=5e03e0&_nc_cat=106" alt="Tufurahi, Founder"></div></div><div class="reveal" style="transition-delay: 0.2s;"><h3 class="font-heading text-3xl accent-color">Tufurahi</h3><p class="font-heading uppercase tracking-widest text-sm mt-1">Founder & Creative Visionary</p><p class="mt-4 text-text-light">Tufurahi's vision for Tre Dimensions is born from a unique blend of digital artistry and architectural precision. He believes that the future of design lies at the intersection of technology and human experience, creating spaces that are not only lived in, but felt.</p><div class="mt-6"><svg id="signature" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" class="h-12 w-auto"><path d="M22.4,54.3c1.7-0.1,4.2-0.4,6.8-0.8c5.4-0.8,11.2-2.1,17-4.1c5.9-2,11.9-4.8,17.7-8.1c5.9-3.4,11.2-7.5,16-12.2c0.2,2.2-0.4,4.9-1.8,7.9c-1.3,3.1-3.4,6.2-6.1,9.4c-2.8,3.2-6.2,6.3-9.9,9.2c-7.5,5.9-15.3,11.1-23.1,15.2c-3.9,2.1-7.8,3.9-11.7,5.4c-3.9,1.5-7.6,2.7-11.2,3.6c-3.6,0.9-6.9,1.4-10,1.5c-0.1,0-0.2,0-0.3,0c-3.2-0.1-6.5-0.7-9.9-1.7c-3.4-1-6.9-2.5-10.4-4.5c-3.5-2-7-4.5-10.4-7.4c-3.4-2.9-6.6-6.3-9.5-10.1c-2.9-3.8-5.3-8.1-7.1-12.8c-1.8-4.7-2.9-9.8-3.2-15.1c-0.1-2.6,0.2-5.2,0.8-7.8c0.6-2.6,1.5-5.1,2.8-7.5c1.3-2.4,2.9-4.7,4.8-6.7c1.9-2,4.1-3.8,6.5-5.3c2.4-1.5,5-2.6,7.7-3.4c2.7-0.8,5.4-1.2,8.1-1.2c2.7,0,5.4,0.5,8,1.4c2.6,0.9,5.1,2.2,7.5,3.9c2.4,1.7,4.6,3.8,6.5,6.1c1.9,2.3,3.6,5,5,7.9c1.4,2.9,2.4,6,3,9.2c0.6,3.2,0.8,6.4,0.5,9.6c-0.1,1.6-0.3,3.2-0.7,4.8c-0.4,1.6-0.9,3.1-1.5,4.6c-0.6,1.5-1.3,2.9-2.1,4.3c-1.6,2.8-3.5,5.4-5.8,7.7c-2.3,2.3-4.8,4.3-7.7,5.9c-2.9,1.6-6,2.8-9.4,3.6c-3.4,0.8-7,1.2-10.8,1.2c-3.8,0-7.7-0.5-11.6-1.5c-3.9-1-7.9-2.5-11.8-4.5c-4-2-7.8-4.5-11.6-7.5c-3.8-3-7.3-6.5-10.5-10.4c-3.2-3.9-5.9-8.3-8.1-13.1c-2.2-4.8-3.7-10-4.4-15.5" stroke="var(--text-dark)" stroke-width="2" fill="none" /></svg></div></div></div></div>
+        </section>
+        <section id="clients" class="py-20">
+            <div class="container mx-auto px-6"><h4 class="text-center font-heading text-sm uppercase tracking-widest text-gray-400 reveal">Trusted by Industry Leaders</h4><div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-8 mt-8 reveal"><img src="https://placehold.co/120x40/ffffff/cbd5e1?text=ARCHITECTS" alt="Client logo" class="h-6 opacity-60 hover:opacity-100 transition-opacity"><img src="https://placehold.co/120x40/ffffff/cbd5e1?text=INNOVATE" alt="Client logo" class="h-7 opacity-60 hover:opacity-100 transition-opacity"><img src="https://placehold.co/120x40/ffffff/cbd5e1?text=URBAN+LIVING" alt="Client logo" class="h-6 opacity-60 hover:opacity-100 transition-opacity"><img src="https://placehold.co/120x40/ffffff/cbd5e1?text=HORIZON" alt="Client logo" class="h-8 opacity-60 hover:opacity-100 transition-opacity"><img src="https://placehold.co/120x40/ffffff/cbd5e1?text=LUXE+HOTELS" alt="Client logo" class="h-7 opacity-60 hover:opacity-100 transition-opacity"></div></div>
+        </section>
+        <section id="location" class="py-20 md:py-32 bg-bg-secondary">
+            <div class="container mx-auto px-6"><h2 class="font-heading text-4xl md:text-5xl font-light text-center reveal">Our Place in the World</h2><div class="grid md:grid-cols-2 gap-12 items-center mt-16"><div class="reveal"><canvas id="location-canvas"></canvas></div><div class="reveal text-center md:text-left" style="transition-delay: 0.2s;"><h3 class="font-heading text-3xl accent-color">Our Studio</h3><p class="mt-4 text-text-light">KG 7 Ave, Kigali, Rwanda</p><p class="mt-2 text-text-light">The heart of our creativity. We welcome you to visit our studio for a consultation and a coffee.</p><a href="https://www.google.com/maps/place/TRE+DIMENSIONS/@-1.9605947,30.1088944,17z/data=!3m1!4b1!4m6!3m5!1s0x19dca76fec30a271:0x94db75b028c5ad65!8m2!3d-1.9606001!4d30.1114693!16s%2Fg%2F11h38zy0pv?entry=ttu" target="_blank" rel="noopener noreferrer" class="inline-block mt-6 button-gradient text-white font-heading tracking-widest uppercase py-3 px-8 rounded-md hover:shadow-lg transition-shadow">Open in Google Maps</a></div></div></div>
+        </section>
+        <section id="contact" class="py-20 md:py-32 bg-gray-800 text-white">
+            <div class="container mx-auto px-6"><div class="grid md:grid-cols-2 gap-12 items-center"><div class="reveal"><h2 class="font-heading text-4xl md:text-5xl font-light">Ready to Define Your Dimension?</h2><p class="mt-4 text-gray-300">Let's start the conversation. Share a few details about your project, and we'll be in touch to schedule your initial discovery session. For a more immediate response, feel free to reach out on WhatsApp.</p></div><form class="space-y-6 reveal" style="transition-delay: 0.2s;"><div><label for="name" class="block text-sm font-heading tracking-widest uppercase mb-2">Name</label><input type="text" id="name" class="w-full bg-gray-700 border border-gray-600 rounded-md py-2 px-4 focus:outline-none focus:ring-2 focus:ring-accent"></div><div><label for="email" class="block text-sm font-heading tracking-widest uppercase mb-2">Email</label><input type="email" id="email" class="w-full bg-gray-700 border border-gray-600 rounded-md py-2 px-4 focus:outline-none focus:ring-2 focus:ring-accent"></div><div><label for="project" class="block text-sm font-heading tracking-widest uppercase mb-2">Tell us about your project</label><textarea id="project" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-md py-2 px-4 focus:outline-none focus:ring-2 focus:ring-accent"></textarea></div><button type="submit" class="w-full md:w-auto button-gradient text-white font-heading tracking-widest uppercase py-3 px-8 rounded-md hover:shadow-lg transition-shadow">Begin the Conversation</button></form></div></div>
+        </section>
+    </main>
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="container mx-auto px-6 text-center text-sm"><p>&copy; 2025 Tre Dimensions. All Rights Reserved.</p></div>
+    </footer>
+
+    <a href="https://wa.me/250781589472" target="_blank" rel="noopener noreferrer" id="whatsapp-fab" class="fixed bottom-8 right-8 z-50">
+        <img src="https://i.imgur.com/YCra22R.png" alt="Contact Tre Dimensions on WhatsApp" class="w-full h-full object-cover rounded-full">
+    </a>
+    
+    <!-- Scripts moved to the end of the body -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+
+    <script>
+        // Use an IIFE to encapsulate the script and prevent global scope pollution
+        (function() {
+            // Check for library dependencies right away
+            if (typeof THREE === 'undefined' || typeof gsap === 'undefined') { 
+                console.error("A critical library (THREE.js or GSAP) failed to load."); 
+                const preloader = document.getElementById('preloader');
+                if (preloader) {
+                    preloader.innerHTML = '<div id="loader-content"><p class="font-heading tracking-widest text-red-500">Error Loading 3D Experience</p></div>';
+                }
+                return;
+            }
+            
+            const preloader = document.getElementById('preloader');
+            if (!preloader) { console.error("Preloader element not found."); return; }
+            
+            let scene, camera, renderer;
+            let chairParts = [], logoParts = [];
+
+            function initHero3D() {
+                scene = new THREE.Scene();
+                camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                camera.position.z = 12;
+                renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('hero-canvas'), antialias: true });
+                renderer.setClearColor(0x0a0a0a, 1);
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 });
+                const meshMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.8, roughness: 0.2, transparent: true, opacity: 0 });
+
+                const seat = new THREE.Mesh(new THREE.BoxGeometry(4, 0.5, 4), meshMaterial.clone()); seat.name = "seat"; chairParts.push(seat);
+                const backrest = new THREE.Mesh(new THREE.BoxGeometry(4, 5, 0.5), meshMaterial.clone()); backrest.name = "backrest"; chairParts.push(backrest);
+                for (let i = 0; i < 4; i++) {
+                    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 5, 8), meshMaterial.clone()); leg.name = `leg${i}`; chairParts.push(leg);
+                }
+                chairParts.forEach(part => { part.visible = false; scene.add(part); });
+                
+                const logoGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(4, 4, 4));
+                const logo = new THREE.LineSegments(logoGeo, lineMaterial.clone());
+                logo.scale.set(1.5,1.5,1.5);
+                logoParts.push(logo);
+                logo.visible = false;
+                scene.add(logo);
+
+                const ambient = new THREE.AmbientLight(0xffffff, 0.5); scene.add(ambient);
+                const keyLight = new THREE.DirectionalLight(0xffffff, 1.0); keyLight.position.set(-5, 5, 10); scene.add(keyLight);
+            }
+
+            function genesisAnimation() {
+                const tl = gsap.timeline();
+                const startRadius = 20;
+                const endPositions = { seat: { x: 0, y: 0, z: 0 }, backrest: { x: 0, y: 2.75, z: -1.75 }, leg0: { x: -1.8, y: -2.75, z: -1.8 }, leg1: { x: 1.8, y: -2.75, z: -1.8 }, leg2: { x: -1.8, y: -2.75, z: 1.8 }, leg3: { x: 1.8, y: -2.75, z: 1.8 } };
+                
+                const blueprintParts = chairParts.map(p => new THREE.LineSegments(new THREE.EdgesGeometry(p.geometry), p.material.clone()));
+                blueprintParts.forEach((part, i) => {
+                    part.material.wireframe = true;
+                    part.material.opacity = 1;
+                    scene.add(part);
+                    const angle = (i / blueprintParts.length) * Math.PI * 2;
+                    part.position.set(Math.cos(angle) * startRadius, (Math.random() - 0.5) * 10, Math.sin(angle) * startRadius);
+                    part.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+                    const targetPos = endPositions[chairParts[i].name];
+                    tl.to(part.position, { x: targetPos.x, y: targetPos.y, z: targetPos.z, duration: 2.5, ease: "power3.inOut" }, 0.5 + i * 0.1);
+                    tl.to(part.rotation, { x: 0, y: 0, z: 0, duration: 2.5, ease: "power3.inOut" }, 0.5 + i * 0.1);
+                });
+
+                tl.call(() => {
+                    blueprintParts.forEach((bp, i) => { scene.remove(bp); bp.geometry.dispose(); bp.material.dispose(); });
+                    chairParts.forEach(part => {
+                        part.position.copy(endPositions[part.name]);
+                        part.rotation.set(0,0,0);
+                        part.visible = true;
+                        gsap.to(part.material, { opacity: 1, duration: 1.5, ease: 'power2.out' });
+                    });
+                }, [], ">-0.5");
+
+                tl.to("#hero-text, #scroll-discover", { opacity: 1, duration: 1.5, ease: "power2.out" }, ">-0.5");
+
+                tl.call(() => {
+                    logoParts[0].visible = true;
+                    gsap.to(logoParts[0].material, { opacity: 1, duration: 2, ease: "power2.inOut" });
+                    chairParts.forEach(part => {
+                        gsap.to(part.material, { opacity: 0, duration: 2, ease: "power2.inOut" });
+                        gsap.to(part.scale, { x: 1.5, y: 1.5, z: 1.5, duration: 2, ease: "power2.inOut" });
+                    });
+                }, [], ">+1.5");
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                if(scene) renderer.render(scene, camera);
+            }
+            
+            function initSecondaryCanvases() {
+                document.querySelectorAll('.service-canvas, #location-canvas').forEach(canvas => {
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(50, canvas.offsetWidth / canvas.offsetHeight, 0.1, 100);
+                    const isGlobe = canvas.id === 'location-canvas';
+                    camera.position.z = isGlobe ? 10 : 5;
+                    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                    renderer.setSize(canvas.offsetWidth, canvas.offsetHeight);
+                    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+                    controls.enableZoom = false; controls.enablePan = false; controls.autoRotate = true; controls.autoRotateSpeed = 0.5;
+                    const material = new THREE.MeshStandardMaterial({ color: 0x222222, wireframe: true, emissive: 0x111111 });
+                    let mesh;
+                    if (isGlobe) {
+                        mesh = new THREE.Mesh(new THREE.SphereGeometry(3, 32, 32), material);
+                        const marker = new THREE.Mesh(new THREE.SphereGeometry(0.08,16,16), new THREE.MeshBasicMaterial({ color: 0xB08D57 }));
+                        const lat=-1.9606, lon=30.1089, r=3;
+                        const phi=(90-lat)*(Math.PI/180), theta=(lon+180)*(Math.PI/180);
+                        marker.position.set(-(r*Math.sin(phi)*Math.cos(theta)), r*Math.cos(phi), r*Math.sin(phi)*Math.sin(theta));
+                        mesh.add(marker);
+                    } else {
+                        let geometry;
+                        switch(canvas.dataset.type) {
+                            case 'residential': geometry = new THREE.BoxGeometry(2, 2, 2.5); break;
+                            case 'commercial': geometry = new THREE.CylinderGeometry(1, 1.5, 2.5, 6); break;
+                            case 'bespoke': geometry = new THREE.TorusKnotGeometry(1.5, 0.3, 100, 16); break;
+                        }
+                        mesh = new THREE.Mesh(geometry, material);
+                    }
+                    scene.add(mesh);
+                    const light = new THREE.PointLight(0xffffff, 0.5, 100); scene.add(light);
+                    function animateCanvas() { requestAnimationFrame(animateCanvas); controls.update(); renderer.render(scene, camera); }
+                    new IntersectionObserver((e,o) => { if(e[0].isIntersecting){ animateCanvas(); o.disconnect(); }}).observe(canvas);
+                });
+            }
+            
+            function initUI() {
+                const navbar = document.getElementById('navbar');
+                window.addEventListener('scroll', () => {
+                    const scrollY = window.scrollY;
+                    if (scrollY > 50) {
+                        navbar.classList.add('bg-white/95','shadow-md','backdrop-blur-sm','text-gray-800');
+                        navbar.classList.remove('text-white');
+                    } else {
+                        navbar.classList.remove('bg-white/95','shadow-md','backdrop-blur-sm','text-gray-800');
+                        navbar.classList.add('text-white');
+                    }
+                    document.getElementById('hero-canvas').style.opacity = Math.max(0, 1 - (scrollY / (window.innerHeight * 0.7)));
+                });
+                document.getElementById('mobile-menu-button').addEventListener('click', () => { document.getElementById('mobile-menu').classList.toggle('hidden'); });
+                const observer = new IntersectionObserver((entries => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); }); }), { threshold: 0.1 });
+                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+                
+                const galleryGrid = document.getElementById('gallery-grid');
+                const galleryItems = Array.from(galleryGrid.children);
+                 document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelector('.filter-btn.active').classList.remove('active');
+                        btn.classList.add('active');
+                        const filter = btn.dataset.filter;
+                        galleryItems.forEach(item => {
+                            const show = filter === 'all' || item.dataset.category === filter;
+                            gsap.to(item, {
+                                opacity: show ? 1 : 0,
+                                scale: show ? 1 : 0.9,
+                                duration: 0.5,
+                                onStart: () => { if (show) item.style.display = 'block'; },
+                                onComplete: () => { if (!show) item.style.display = 'none'; }
+                            });
+                        });
+                    });
+                });
+            }
+            
+            initHero3D();
+            animate();
+            initUI();
+            initSecondaryCanvases();
+            
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                    genesisAnimation();
+                }, 1500);
+            }, 1000);
+        })(); // End of IIFE
+    </script>
+</body>
+</html>
+
